@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://https://sforce.com">
+    <description>Grants CRUD, FLS, and Tab visibility required for the Idempotent Case Intake REST API and Integration Log telemetry.</description>
+    <fieldPermissions><editable>true</editable><field>Case.Description</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Case.Idempotency_Key__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Case.Origin</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Case.Priority</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Case.Subject</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Case.SuppliedEmail</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Case.SuppliedName</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Integration_Log__c.Error_Message__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Integration_Log__c.Idempotency_Key__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Integration_Log__c.Payload__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Integration_Log__c.Replay_Notes__c</field><readable>true</readable></fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Case Intake Integration</label>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Case</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>false</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Integration_Log__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+    <tabSettings><tab>Integration_Log__c</tab><visibility>Visible</visibility></tabSettings>
+</PermissionSet>
