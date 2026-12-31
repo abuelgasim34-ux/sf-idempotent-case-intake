@@ -1,4 +1,7 @@
 public with sharing class CaseIntakeService {
+    private static final Integer MAX_LONG_TEXT = 32768;
+    private static final Integer MAX_SHORT_TEXT = 255;
+
     public class IntakeRequest {
         public String idempotencyKey;
         public String subject;
@@ -51,6 +54,7 @@ public with sharing class CaseIntakeService {
         List<Case> candidateCases = new List<Case>();
         List<Integer> validRequestIndexes = new List<Integer>();
         List<String> validNormalizedKeys = new List<String>();
+        Set<String> seenBatchKeys = new Set<String>();
 
         for (Integer i = 0; i < requests.size(); i++) {
             IntakeRequest req = requests[i];
@@ -62,6 +66,14 @@ public with sharing class CaseIntakeService {
                 pendingLogs.add(buildLog(normKey, 'Quarantined', req, errMsg, 'Failed pre-DML schema validation.'));
                 continue;
             }
+
+            if (seenBatchKeys.contains(normKey)) {
+                String dupMsg = 'Duplicate idempotencyKey suppressed within the same request batch.';
+                results.add(new IntakeResult(normKey, null, 'Duplicate_Replayed', 200, dupMsg));
+                pendingLogs.add(buildLog(normKey, 'Duplicate_Ignored', req, null, dupMsg));
+                continue;
+            }
+            seenBatchKeys.add(normKey);
 
             results.add(null);
             validRequestIndexes.add(i);
@@ -168,12 +180,13 @@ public with sharing class CaseIntakeService {
         String errorMsg,
         String notes
     ) {
+        String rawPayload = (req == null) ? null : JSON.serialize(req);
         return new Integration_Log__c(
-            Idempotency_Key__c = key,
+            Idempotency_Key__c = String.isBlank(key) ? null : key.left(MAX_SHORT_TEXT),
             Status__c = status,
-            Payload__c = (req == null) ? null : JSON.serialize(req),
-            Error_Message__c = errorMsg,
-            Replay_Notes__c = notes
+            Payload__c = String.isBlank(rawPayload) ? null : rawPayload.left(MAX_LONG_TEXT),
+            Error_Message__c = String.isBlank(errorMsg) ? null : errorMsg.left(MAX_LONG_TEXT),
+            Replay_Notes__c = String.isBlank(notes) ? null : notes.left(MAX_SHORT_TEXT)
         );
     }
 }
