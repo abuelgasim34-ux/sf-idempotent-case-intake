@@ -66,16 +66,16 @@ CaseLogQueueable (async Queueable telemetry ──► Integration_Log__c: Succes
 ## Live Verification Screenshots
 
 ### 1. Deduplicated Cases (`Idempotency_Key__c` Enforced)
-![Deduplicated Cases](screenshots/01-salesforce-deduplicated-cases.png)
+![Deduplicated Cases](01-salesforce-deduplicated-cases.png)
 
 ### 2. Asynchronous `Integration_Log__c` Telemetry (`Success`, `Duplicate_Ignored`, `Quarantined`)
-![Integration Logs Telemetry](screenshots/02-salesforce-integration-logs-telemetry.png)
+![Integration Logs Telemetry](02-salesforce-integration-logs-telemetry.png)
 
 ### 3. SFDX Apex Test Suite & Code Coverage (`5/5 Passed`)
-![Apex Test Suite Coverage](screenshots/03-apex-test-suite-code-coverage.png)
+![Apex Test Suite Coverage](03-apex-test-suite-code-coverage.png)
 
 ### 4. Salesforce Setup Test Execution Verification
-![Salesforce Setup Test Execution](screenshots/04-salesforce-setup-test-execution.png)
+![Salesforce Setup Test Execution](04-salesforce-setup-test-execution.png)
 
 ---
 
